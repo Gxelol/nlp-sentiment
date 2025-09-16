@@ -50,3 +50,9 @@ report = classification_report(y_test, y_pred)
 print(f'Acurácia: {accuracy}')
 print('Relatório de Classificação:')
 print(report)
+
+# Salvar o modelo e o vetorizer para uso futuro
+import joblib
+
+joblib.dump(model, 'modelo_sentimento.joblib')
+joblib.dump(vectorizer, 'vetorizer_sentimento.joblib')
