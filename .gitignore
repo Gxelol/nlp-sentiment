@@ -1,0 +1,12 @@
+# Virtual environment
+venv/
+
+# Dataset
+dataset/
+
+# Model files
+*.joblib
+
+# Python cache
+__pycache__/
+*.pyc
