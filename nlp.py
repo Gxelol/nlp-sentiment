@@ -5,6 +5,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report
+from sklearn.svm import SVC
 
 # Definir o caminho para o conjunto de dados
 dataset_path = 'dataset/aclImdb_v1/aclImdb'
@@ -39,7 +40,7 @@ X_train_vec = vectorizer.fit_transform(X_train)
 X_test_vec = vectorizer.transform(X_test)
 
 # Treinar um modelo de regressão logística
-model = LogisticRegression(max_iter=1000)
+model = LogisticRegression(max_iter=1000, C=1.0)
 model.fit(X_train_vec, y_train)
 
 # Fazer previsões no conjunto de teste
@@ -51,8 +52,18 @@ print(f'Acurácia: {accuracy}')
 print('Relatório de Classificação:')
 print(report)
 
+# Treinar um modelo SVM como alternativa
+svm_model = SVC(kernel='linear', C=1.0)
+svm_model.fit(X_train_vec, y_train)
+y_svm_pred = svm_model.predict(X_test_vec)
+
+print(f'Acurácia SVM: {accuracy_score(y_test, y_svm_pred)}')
+print('Relatório de Classificação (SVM):')
+print(report)
+
 # Salvar o modelo e o vetorizer para uso futuro
 import joblib
 
 joblib.dump(model, 'modelo_sentimento.joblib')
+joblib.dump(svm_model, 'modelo_svm.joblib')
 joblib.dump(vectorizer, 'vetorizer_sentimento.joblib')
